@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hisobot — Tizim</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#22d3ee">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hisobot.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a id="backLink" href="index.html" class="btn-back">← Orqaga</a>
+      <span id="kvTitle" class="logo">Hisobot</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Davr tanlash -->
+    <div class="period-box">
+      <div class="form-group">
+        <label>Oy</label>
+        <select id="oyFilter">
+          <option value="1">Yanvar</option>
+          <option value="2">Fevral</option>
+          <option value="3">Mart</option>
+          <option value="4">Aprel</option>
+          <option value="5">May</option>
+          <option value="6">Iyun</option>
+          <option value="7">Iyul</option>
+          <option value="8">Avgust</option>
+          <option value="9">Sentabr</option>
+          <option value="10">Oktyabr</option>
+          <option value="11">Noyabr</option>
+          <option value="12">Dekabr</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Yil</label>
+        <input type="number" id="yilFilter" value="2026" min="2020" max="2100">
+      </div>
+    </div>
+
+    <!-- Umumiy ko'rsatkichlar -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Oylik tushum</div>
+        <div class="stat-value" id="tushumVal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Oylik xarajat</div>
+        <div class="stat-value xarajat" id="xarajatVal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Sof foyda</div>
+        <div class="stat-value foyda" id="foydaVal">0</div>
+      </div>
+    </div>
+
+    <button id="exportBtn" class="btn btn-export">📥 .xls yuklab olish — oylik hisobot</button>
+
+    <!-- Oylar kesimida jadval -->
+    <h3 class="section-title">Oylar kesimida</h3>
+    <div id="oylarTable" class="table-box">
+      <p class="loading">Yuklanmoqda...</p>
+    </div>
+
+    <!-- Ijarachi tanlab to'lov tarixi -->
+    <h3 class="section-title">Ijarachi to'lov tarixi</h3>
+    <div class="ijarachi-export-box">
+      <select id="ijarachiSelect">
+        <option value="">Ijarachi tanlang</option>
+      </select>
+      <button id="exportIjarachiBtn" class="btn btn-export-small">📥 .xls yuklab olish</button>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a id="navIjarachi" href="ijarachi.html" class="nav-btn">👥 Ijarachi</a>
+    <a id="navXarajat" href="xarajat.html" class="nav-btn">💸 Xarajat</a>
+    <a id="navHisobot" href="hisobot.html" class="nav-btn active">📊 Hisobot</a>
+    <a id="navNavbatchi" href="navbatchi.html" class="nav-btn">🧹 Navbatchi</a>
+    <a id="navSms" href="sms.html" class="nav-btn">✉️ SMS</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="hisobot.js"></script>
+</body>
+</html>

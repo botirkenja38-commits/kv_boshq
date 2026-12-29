@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Navbatchilik — Tizim</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#22d3ee">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="navbatchi.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a id="backLink" href="index.html" class="btn-back">← Orqaga</a>
+      <span id="kvTitle" class="logo">Navbatchilik</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tablar -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="navbatchilar">🧹 Navbatchilar</button>
+      <button class="tab-btn" data-tab="vazifalar">📋 Vazifalar</button>
+    </div>
+
+    <!-- 1-tab: Navbatchilar -->
+    <div id="tab-navbatchilar" class="tab-content active">
+      <div id="navbatchiList" class="navbatchi-list">
+        <p class="loading">Yuklanmoqda...</p>
+      </div>
+    </div>
+
+    <!-- 2-tab: Vazifalar -->
+    <div id="tab-vazifalar" class="tab-content">
+      <div id="vazifaList" class="vazifa-list">
+        <p class="loading">Yuklanmoqda...</p>
+      </div>
+      <button id="addVazifaBtn" class="btn btn-primary btn-add-vazifa">➕ Vazifa qo'shish</button>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a id="navIjarachi" href="ijarachi.html" class="nav-btn">👥 Ijarachi</a>
+    <a id="navXarajat" href="xarajat.html" class="nav-btn">💸 Xarajat</a>
+    <a id="navHisobot" href="hisobot.html" class="nav-btn">📊 Hisobot</a>
+    <a id="navNavbatchi" href="navbatchi.html" class="nav-btn active">🧹 Navbatchi</a>
+    <a id="navSms" href="sms.html" class="nav-btn">✉️ SMS</a>
+  </nav>
+
+  <!-- Vazifa belgilash modal -->
+  <div id="vazifaBelgiModal" class="modal">
+    <div class="modal-content">
+      <h3 id="vazifaBelgiTitle">Vazifa belgilash</h3>
+      <input type="hidden" id="vazifaIjId">
+      <p id="vazifaIjName" class="pay-name"></p>
+      <div class="form-group">
+        <label>Vazifani tanlang</label>
+        <select id="vazifaSelect"></select>
+      </div>
+      <div class="modal-actions">
+        <button id="vazifaBelgiSave" class="btn btn-primary">Belgilash</button>
+        <button id="vazifaBelgiCancel" class="btn btn-secondary">Bekor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vazifa qo'shish/tahrirlash modal -->
+  <div id="vazifaFormModal" class="modal">
+    <div class="modal-content">
+      <h3 id="vazifaFormTitle">Vazifa qo'shish</h3>
+      <input type="hidden" id="vfId">
+      <div class="form-group">
+        <label>Nomi</label>
+        <input type="text" id="vfNomi" placeholder="Masalan: Tozalik">
+      </div>
+      <div class="form-group">
+        <label>Tavsif (nima ishlar kiradi)</label>
+        <textarea id="vfTavsif" rows="3" placeholder="Pol yuvish, chang olish..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button id="vazifaFormSave" class="btn btn-primary">Saqlash</button>
+        <button id="vazifaFormCancel" class="btn btn-secondary">Bekor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ijarachi oxirgi 10 ta ish tarixi modal -->
+  <div id="tarixModal" class="modal">
+    <div class="modal-content">
+      <h3 id="tarixTitle">Oxirgi 10 ta ish</h3>
+      <div id="tarixBody"></div>
+      <div class="modal-actions">
+        <button id="tarixClose" class="btn btn-secondary">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="navbatchi.js"></script>
+</body>
+</html>

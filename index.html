@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KV Ijara — Tizim</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#22d3ee">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header class="topbar">
+  <div class="logo">🏘️ KV IJARA</div>
+  <div class="topbar-right">
+    <button id="addKvBtn" class="btn btn-add">➕ KV Qo'shish</button>
+  </div>
+</header>
+
+  <main class="container">
+    <!-- Statistika -->
+    <div class="stats">
+      <div class="stat-card stat-static">
+        <div class="stat-icon">👥</div>
+        <div class="stat-label">Jami ijarachi</div>
+        <div class="stat-value" id="jamiSoni">0</div>
+      </div>
+      <div class="stat-card stat-clickable" id="statYaqin">
+        <div class="stat-icon">⏰</div>
+        <div class="stat-label">To'lovi yaqin</div>
+        <div class="stat-value" id="yaqinSoni">0</div>
+      </div>
+      <div class="stat-card stat-clickable" id="statQarzdor">
+        <div class="stat-icon">🔴</div>
+        <div class="stat-label">Qarzdor</div>
+        <div class="stat-value" id="qarzdorSoni">0</div>
+      </div>
+    </div>
+
+    <!-- KV lar ro'yxati -->
+    <div id="kvList" class="kv-list">
+      <p class="loading">Yuklanmoqda...</p>
+    </div>
+  </main>
+
+  <!-- KV qo'shish/tahrirlash modal -->
+  <div id="kvModal" class="modal">
+    <div class="modal-content">
+      <h3 id="kvModalTitle">KV Qo'shish</h3>
+      <input type="hidden" id="kvId">
+      <div class="form-group">
+        <label>Nomi</label>
+        <input type="text" id="kvNomi" placeholder="Masalan: 1-xonadon">
+      </div>
+      <div class="form-group">
+        <label>Sig'imi (kishi)</label>
+        <input type="number" id="kvSigimi" min="1" value="1">
+      </div>
+      <div class="modal-actions">
+        <button id="kvSaveBtn" class="btn btn-primary">Saqlash</button>
+        <button id="kvCancelBtn" class="btn btn-secondary">Bekor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- To'lovi yaqin / Qarzdor modal -->
+  <div id="listModal" class="modal">
+    <div class="modal-content">
+      <h3 id="listModalTitle"></h3>
+      <div id="listModalBody"></div>
+      <div class="modal-actions">
+        <button id="listCloseBtn" class="btn btn-secondary">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

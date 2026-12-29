@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Xarajatlar — Tizim</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#22d3ee">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="xarajat.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a id="backLink" href="index.html" class="btn-back">← Orqaga</a>
+      <span id="kvTitle" class="logo">Xarajatlar</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Qo'shish formasi -->
+    <div class="form-card">
+      <div class="form-group">
+        <label>Kategoriya</label>
+        <select id="kategoriya">
+          <option value="Kommunal">Kommunal</option>
+          <option value="Ta'mirlash">Ta'mirlash</option>
+          <option value="Tozalik">Tozalik</option>
+          <option value="Boshqa">Boshqa</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Miqdor (so'm)</label>
+        <input type="number" id="miqdor" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label>Izoh</label>
+        <input type="text" id="izoh" placeholder="Qo'shimcha izoh...">
+      </div>
+      <button id="qoshishBtn" class="btn btn-primary">➕ Qo'shish</button>
+    </div>
+
+    <!-- Oxirgi 10 ta xarajat -->
+    <h3 class="section-title">Oxirgi 10 ta xarajat</h3>
+    <div id="xarajatList" class="xarajat-list">
+      <p class="loading">Yuklanmoqda...</p>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a id="navIjarachi" href="ijarachi.html" class="nav-btn">👥 Ijarachi</a>
+    <a id="navXarajat" href="xarajat.html" class="nav-btn active">💸 Xarajat</a>
+    <a id="navHisobot" href="hisobot.html" class="nav-btn">📊 Hisobot</a>
+    <a id="navNavbatchi" href="navbatchi.html" class="nav-btn">🧹 Navbatchi</a>
+    <a id="navSms" href="sms.html" class="nav-btn">✉️ SMS</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="xarajat.js"></script>
+</body>
+</html>

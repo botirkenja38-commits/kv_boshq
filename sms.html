@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SMS sozlamalari — Tizim</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#22d3ee">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sms.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a id="backLink" href="index.html" class="btn-back">← Orqaga</a>
+      <span id="kvTitle" class="logo">SMS sozlamalari</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <h3 class="section-title">📱 SMS SHABLONLARI</h3>
+
+    <div id="shablonList" class="shablon-list">
+      <p class="loading">Yuklanmoqda...</p>
+    </div>
+
+    <!-- O'zgaruvchilar ma'lumoti -->
+    <div class="vars-box">
+      <h4>🔤 O'zgaruvchilar</h4>
+      <div class="vars-grid">
+        <div><code>{ismi}</code> — ijarachi ismi</div>
+        <div><code>{oylik}</code> — oylik to'lov</div>
+        <div><code>{qarz}</code> — qarz summasi</div>
+        <div><code>{kun}</code> — kunlar soni</div>
+        <div><code>{vazifa}</code> — vazifa nomi</div>
+        <div><code>{tavsif}</code> — vazifa tavsifi</div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a id="navIjarachi" href="ijarachi.html" class="nav-btn">👥 Ijarachi</a>
+    <a id="navXarajat" href="xarajat.html" class="nav-btn">💸 Xarajat</a>
+    <a id="navHisobot" href="hisobot.html" class="nav-btn">📊 Hisobot</a>
+    <a id="navNavbatchi" href="navbatchi.html" class="nav-btn">🧹 Navbatchi</a>
+    <a id="navSms" href="sms.html" class="nav-btn active">✉️ SMS</a>
+  </nav>
+
+  <!-- Tahrirlash modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h3 id="editTitle">Shablonni tahrirlash</h3>
+      <input type="hidden" id="editId">
+      <div class="form-group">
+        <label>Nomi</label>
+        <input type="text" id="editNomi">
+      </div>
+      <div class="form-group">
+        <label>Matn</label>
+        <textarea id="editMatn" rows="5"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button id="editSave" class="btn btn-primary">Saqlash</button>
+        <button id="editCancel" class="btn btn-secondary">Bekor</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="sms.js"></script>
+</body>
+</html>
