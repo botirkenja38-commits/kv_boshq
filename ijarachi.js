@@ -5,26 +5,36 @@
 const kvId = kvIdOlish();
 let ijarachiList = [];
 let tolovlar = [];
+let smsShablonlar = [];
 let currentDetailId = null;
 
-// ---------- YORDAMCHI: SMS HAVOLA ----------
+// ---------- YORDAMCHI: SMS SHABLONDAN ----------
+
+function shablonMatnTuz(shablon, ij, h) {
+  if (!shablon) return '';
+  return shablon.matn
+    .replace(/{ismi}/g, ij.ismi || '')
+    .replace(/{oylik}/g, pulFmt(ij.oylik_tolov))
+    .replace(/{qarz}/g, pulFmt(h.qarz || 0))
+    .replace(/{kun}/g, String(h.farqKun ?? 0));
+}
 
 function smsHavola(ij) {
   const tel = (ij.nomer || '').replace(/\s/g, '');
   if (!tel) { alert("Telefon raqami yo'q!"); return; }
 
   const h = ijarachiHolati(ij, tolovlar);
-  let matn = '';
 
-  if (h.holat === 'qarzdor') {
-    matn = `Assalomu alaykum, ${ij.ismi}! Sizning to'lovingiz kechikdi. Qarz: ${pulFmt(h.qarz)}. Iltimos, tezroq to'lovni amalga oshiring.`;
-  } else if (h.holat === 'yaqin') {
-    matn = `Assalomu alaykum, ${ij.ismi}! Sizning to'lov muddatingiz ${h.farqKun} kundan keyin. Oylik to'lov: ${pulFmt(ij.oylik_tolov)}. Iltimos, tayyorlab qo'ying.`;
-  } else if (h.holat === 'oldindan') {
-    matn = `Assalomu alaykum, ${ij.ismi}! Sizning oldindan to'lovingiz: ${pulFmt(h.oldindan)}. Rahmat!`;
-  } else {
-    matn = `Assalomu alaykum, ${ij.ismi}! Bugun sizning to'lov kuningiz. Oylik to'lov: ${pulFmt(ij.oylik_tolov)}. Iltimos, to'lovni amalga oshiring.`;
-  }
+  let tur = 'tolov_kuni';
+  if (h.holat === 'qarzdor') tur = 'kechikish';
+  else if (h.holat === 'yaqin') tur = 'tolov_eslatma';
+  else if (h.holat === 'oldindan') tur = 'tolov_kuni';
+  else tur = 'tolov_kuni';
+
+  const shablon = smsShablonlar.find(s => s.tur === tur);
+  const matn = shablon
+    ? shablonMatnTuz(shablon, ij, h)
+    : `Assalomu alaykum, ${ij.ismi}! Oylik to'lov: ${pulFmt(ij.oylik_tolov)}.`;
 
   window.location.href = `sms:${tel}?body=${encodeURIComponent(matn)}`;
 }
@@ -129,12 +139,10 @@ window.showDetail = function(id) {
     let qoldiq = tolangan;
     let html = '';
 
-    // Kelgan oydan boshlab emas, BUGUNDAN orqaga 3 oy
     for (let i = 2; i >= 0; i--) {
       const oySana = new Date(bugun.getFullYear(), bugun.getMonth() - i, 1);
       const oyNomi = oySana.toLocaleString('uz-UZ', { month: 'long', year: 'numeric' });
 
-      // Kelgan oydan oldingi oylarni o'tkazib yuborish
       const kelganSana = new Date(ij.kelgan_kun);
       if (oySana < new Date(kelganSana.getFullYear(), kelganSana.getMonth(), 1)) continue;
 
@@ -352,6 +360,8 @@ async function malumotYukla() {
 
     ijarachiList = data.ijarachi.filter(ij => String(ij.id_kv) === String(kvId));
     tolovlar = data.tolov;
+
+    smsShablonlar = await yuklaSmsShablon(kvId);
 
     xonaFiltriniYukla();
     renderKartalar();
