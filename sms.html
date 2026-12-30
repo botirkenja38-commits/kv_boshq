@@ -18,7 +18,10 @@
   </header>
 
   <main class="container">
-    <h3 class="section-title">📱 SMS SHABLONLARI</h3>
+    <div class="section-header">
+      <h3 class="section-title">📱 SMS SHABLONLARI</h3>
+      <button id="addShablonBtn" class="btn btn-add-shablon">➕ Yangi shablon</button>
+    </div>
 
     <div id="shablonList" class="shablon-list">
       <p class="loading">Yuklanmoqda...</p>
@@ -46,11 +49,20 @@
     <a id="navSms" href="sms.html" class="nav-btn active">✉️ SMS</a>
   </nav>
 
-  <!-- Tahrirlash modal -->
+  <!-- Tahrirlash / yaratish modal -->
   <div id="editModal" class="modal">
     <div class="modal-content">
       <h3 id="editTitle">Shablonni tahrirlash</h3>
       <input type="hidden" id="editId">
+      <div class="form-group">
+        <label>Shablon turi</label>
+        <select id="editTur">
+          <option value="tolov_eslatma">To'lovga eslatma</option>
+          <option value="tolov_kuni">To'lov kuni</option>
+          <option value="kechikish">Kechikish</option>
+          <option value="navbatchilik">Navbatchilik</option>
+        </select>
+      </div>
       <div class="form-group">
         <label>Nomi</label>
         <input type="text" id="editNomi">
@@ -62,6 +74,18 @@
       <div class="modal-actions">
         <button id="editSave" class="btn btn-primary">Saqlash</button>
         <button id="editCancel" class="btn btn-secondary">Bekor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- O'chirish tasdiqlash -->
+  <div id="deleteModal" class="modal">
+    <div class="modal-content">
+      <h3>🗑️ O'chirish</h3>
+      <p>Rostdan ham <b id="deleteNomi"></b> shablonini o'chirmoqchimisiz?</p>
+      <div class="modal-actions">
+        <button id="deleteConfirm" class="btn btn-danger">Ha, o'chirish</button>
+        <button id="deleteCancel" class="btn btn-secondary">Bekor</button>
       </div>
     </div>
   </div>
