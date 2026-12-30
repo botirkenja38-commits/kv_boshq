@@ -13,9 +13,9 @@
   top: 0;
   z-index: 10;
   backdrop-filter: blur(10px);
+  gap: 10px;
 }
 
-/* ijarachi.css */
 .topbar-left {
   display: flex;
   align-items: center;
@@ -63,13 +63,20 @@
   padding: 20px 16px 100px;
 }
 
-/* ---------- XONA FILTRI ---------- */
+/* ---------- FILTR + SHABLON TUGMASI ---------- */
+
+.filter-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  align-items: center;
+}
 
 .filter-box {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 16px;
+  flex: 1;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -94,6 +101,20 @@
 
 .filter-box select:focus {
   border-color: var(--accent);
+}
+
+.btn-shablon {
+  background: var(--accent);
+  color: #0a0a0f;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.btn-shablon:hover {
+  background: var(--accent-hover);
 }
 
 /* ---------- GURUH SARLAVHALARI ---------- */
@@ -236,6 +257,11 @@
   color: #0a0a0f;
 }
 
+.ij-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 /* ---------- MODAL ---------- */
 
 .modal {
@@ -292,7 +318,9 @@
   margin-bottom: 6px;
 }
 
-.form-group input {
+.form-group input,
+.form-group select,
+.form-group textarea {
   width: 100%;
   padding: 11px 13px;
   background: var(--bg-input);
@@ -301,10 +329,14 @@
   color: var(--text);
   font-size: 14px;
   outline: none;
+  font-family: inherit;
+  resize: vertical;
   transition: border 0.2s;
 }
 
-.form-group input:focus {
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
   border-color: var(--accent);
 }
 
@@ -406,12 +438,27 @@
 .month-row:last-child { border-bottom: none; }
 .month-row .ok { color: var(--success); font-weight: 600; }
 .month-row .qoldiq { color: var(--danger); font-weight: 600; }
-.month-row .kutilmoqda { color: var(--text-muted); }
 
 .pay-name {
   color: var(--accent);
   margin-bottom: 12px;
   font-weight: 600;
+}
+
+.vars-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.8;
+}
+
+.vars-hint code {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--accent);
+  font-size: 11px;
 }
 
 .loading, .empty {
@@ -423,6 +470,11 @@
 /* ---------- MOBIL ---------- */
 
 @media (max-width: 640px) {
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .ij-actions {
     grid-template-columns: repeat(4, 1fr);
   }
